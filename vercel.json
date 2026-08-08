@@ -1,8 +1,5 @@
 {
-  "rewrites": [
-    { "source": "/api/:path*", "destination": "/api/index" }
-  ],
   "functions": {
-    "api/index.py": { "maxDuration": 30 }
+    "api/[...path].py": { "maxDuration": 30 }
   }
 }
