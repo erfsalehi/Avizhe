@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Datalogger Report</title>
+  <link rel="stylesheet" href="/styles.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><text y='26' font-size='26'>&#127777;</text></svg>" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="dot"></span>
+      <h1>Datalogger Report</h1>
+    </div>
+    <div class="topbar-meta" id="coverage">no data loaded</div>
+  </header>
+
+  <main class="layout">
+    <aside class="sidebar">
+      <section class="panel">
+        <h2>Files</h2>
+        <div id="dropzone" class="dropzone">
+          <strong>Drop logger files here</strong>
+          <span>or click to browse &middot; .xls, .xlsx, .csv, .txt</span>
+          <input type="file" id="fileInput" multiple accept=".xls,.xlsx,.csv,.txt,.tsv" hidden />
+        </div>
+        <div id="uploadStatus" class="status" hidden></div>
+      </section>
+
+      <section class="panel grow">
+        <div class="panel-head">
+          <h2>Loggers</h2>
+          <button id="clearAll" class="link danger" hidden>remove all</button>
+        </div>
+        <div id="loggerList" class="logger-list">
+          <p class="empty">Nothing loaded yet.</p>
+        </div>
+        <p class="session-note">Uploads live in this browser tab only &mdash; reloading the page clears them.</p>
+      </section>
+    </aside>
+
+    <section class="content">
+      <section class="panel range-panel">
+        <div class="range-grid">
+          <label class="field">
+            <span>From</span>
+            <input type="datetime-local" id="startInput" step="1" />
+          </label>
+          <label class="field">
+            <span>To</span>
+            <input type="datetime-local" id="endInput" step="1" />
+          </label>
+          <div class="field">
+            <span>Quick range</span>
+            <div class="presets" id="presets">
+              <button data-preset="all">All</button>
+              <button data-preset="24h">24 h</button>
+              <button data-preset="7d">7 d</button>
+              <button data-preset="30d">30 d</button>
+            </div>
+          </div>
+          <div class="field actions">
+            <span>&nbsp;</span>
+            <div class="button-row">
+              <button id="applyBtn" class="primary">Show data</button>
+              <button id="exportBtn" class="ghost">Export Excel</button>
+            </div>
+          </div>
+        </div>
+        <div id="rangeNote" class="range-note"></div>
+      </section>
+
+      <div id="results"></div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast" hidden></div>
+
+  <script type="module" src="/app.js"></script>
+</body>
+</html>

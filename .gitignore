@@ -1,0 +1,13 @@
+.venv/
+__pycache__/
+*.pyc
+data/
+*.xlsx.tmp
+.claude/
+
+# Sample datalogger exports -- kept local only since the repo is public and
+# these may be real validation data, not synthetic samples.
+1.xls
+TDL02.xls
+CapsulStore Edited 3.xlsx
+public/_test*.xls
