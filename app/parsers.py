@@ -113,12 +113,22 @@ def _to_number(value) -> float | None:
 
 _DATE_FORMATS = (
     "%m/%d/%Y %I:%M:%S %p",
+    "%d/%m/%Y %I:%M:%S %p",
     "%m/%d/%Y %H:%M:%S",
     "%d/%m/%Y %H:%M:%S",
     "%Y-%m-%d %H:%M:%S",
     "%Y/%m/%d %H:%M:%S",
     "%d.%m.%Y %H:%M:%S",
     "%Y-%m-%dT%H:%M:%S",
+)
+
+# Some loggers export under a Persian Windows locale, which swaps "AM"/"PM"
+# for "ق.ظ" (ghable az zohr, before noon) / "ب.ظ" (ba'd az
+# zohr, after noon) in an otherwise day/month/year timestamp. Normalising
+# these to plain AM/PM lets the formats above pick the string up as usual.
+_FARSI_AMPM = (
+    (re.compile(r"ق\s*\.?\s*ظ"), "AM"),
+    (re.compile(r"ب\s*\.?\s*ظ"), "PM"),
 )
 
 
@@ -128,6 +138,8 @@ def _parse_timestamps(values: pd.Series) -> pd.Series:
     if pd.api.types.is_datetime64_any_dtype(values):
         return values
     text = values.astype(str).str.strip()
+    for pattern, replacement in _FARSI_AMPM:
+        text = text.str.replace(pattern, replacement, regex=True)
     for fmt in _DATE_FORMATS:
         parsed = pd.to_datetime(text, format=fmt, errors="coerce")
         if parsed.notna().mean() > 0.9:
